@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "Property Registration",
+    "denomination": 200.0,
+    "description": "Registration of property documents"
+  },
+  {
+    "id": 2,
+    "name": "Vehicle Registration",
+    "denomination": 500.0,
+    "description": "Vehicle registration and transfer"
+  },
+  {
+    "id": 3,
+    "name": "Business License",
+    "denomination": 1000.0,
+    "description": "Business registration and licensing"
+  },
+  {
+    "id": 4,
+    "name": "Legal Document",
+    "denomination": 150.0,
+    "description": "Legal document attestation"
+  },
+  {
+    "id": 5,
+    "name": "Educational Certificate",
+    "denomination": 100.0,
+    "description": "Educational certificate attestation"
+  },
+  {
+    "id": 6,
+    "name": "Marriage Certificate",
+    "denomination": 250.0,
+    "description": "Marriage certificate attestation"
+  },
+  {
+    "id": 7,
+    "name": "Birth Certificate",
+    "denomination": 100.0,
+    "description": "Birth certificate attestation"
+  },
+  {
+    "id": 8,
+    "name": "Death Certificate",
+    "denomination": 100.0,
+    "description": "Death certificate attestation"
+  },
+  {
+    "id": 9,
+    "name": "Power of Attorney",
+    "denomination": 300.0,
+    "description": "Power of attorney document"
+  },
+  {
+    "id": 10,
+    "name": "Affidavit",
+    "denomination": 50.0,
+    "description": "Affidavit and sworn statements"
+  },
+  {
+    "id": 11,
+    "name": "Contract Agreement",
+    "denomination": 400.0,
+    "description": "Contract and agreement documents"
+  },
+  {
+    "id": 12,
+    "name": "Insurance Policy",
+    "denomination": 200.0,
+    "description": "Insurance policy documents"
+  },
+  {
+    "id": 13,
+    "name": "Bank Guarantee",
+    "denomination": 1000.0,
+    "description": "Bank guarantee documents"
+  },
+  {
+    "id": 14,
+    "name": "Lease Agreement",
+    "denomination": 300.0,
+    "description": "Lease and rental agreements"
+  },
+  {
+    "id": 15,
+    "name": "Other",
+    "denomination": 100.0,
+    "description": "Other miscellaneous documents"
+  }
+]

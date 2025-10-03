@@ -1,0 +1,15 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@estamp.com",
+        "password_hash": "$2y$10$N09ckXMPHhA8MDrvrwWLO.sedGy\/ATlcWyNnrKvdLYQCsjSXKggFG",
+        "first_name": "System",
+        "last_name": "Administrator",
+        "role": "admin",
+        "status": "active",
+        "email_verified": true,
+        "created_at": "2025-10-01 20:03:14",
+        "updated_at": "2025-10-01 20:03:14"
+    }
+]
