@@ -3,128 +3,38 @@
 $page_title = $page_title ?? 'Verify/Re-print Issued Stamp';
 ?>
 
-<div class="stamp-verify-page">
-    <!-- Search Stamp Section -->
-    <div class="search-section">
-        <div class="section-header">
-            <div class="section-icon">
-                <i class="fas fa-search"></i>
-            </div>
-            <h3 class="section-title">Search Stamp</h3>
-        </div>
-        
-        <div class="search-form">
-            <div class="search-input-group">
-                <label for="search_input" class="search-label">Enter Serial Number or CNIC</label>
-                <div class="search-input-container">
-                    <input type="text" id="search_input" name="search_input" 
-                           class="search-input" placeholder="PB-LHR-XXXXXXXXXXXXXX or 1234512345671" 
-                           value="<?php echo htmlspecialchars($searchSerial ?? ''); ?>">
-                    <button type="button" class="btn-search" onclick="searchStamp()">
-                        <i class="fas fa-search"></i>
-                        <span>SEARCH</span>
-                    </button>
-                </div>
-                <div class="search-help-text">
-                    <small>Enter either a stamp serial number (PB-LHR-XXXXXXXXXXXXXX) or CNIC number (1234512345671 or 12345-1234567-1)</small>
-                </div>
-            </div>
-            
-            <div id="search-message" class="search-message" style="display: none;">
-                <!-- Search result message will appear here -->
-            </div>
-        </div>
+<!-- Main Heading -->
+<h1 class="main-page-heading">Verify/Re-print Issued Low Denomination Stamp</h1>
+
+<!-- Centered Container -->
+<div class="centered-container">
+    <!-- Header -->
+    <div class="search-header">
+        <i class="fas fa-search"></i>
+        <span>Search Stamp Serial</span>
     </div>
-
-    <!-- Results Section (initially hidden) -->
-    <div id="results-section" class="results-section" style="display: none;">
-        
-        <!-- Total Payable Amount Section -->
-        <div class="result-section">
-            <div class="section-header">
-                <div class="section-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3 class="section-title">Total Payable Amount</h3>
+    
+    <!-- Inner Container -->
+    <div class="inner-form-container">
+        <div class="search-input-container">
+            <div class="floating-label">
+                <input type="text" id="search_input" name="search_input" 
+                       class="search-input" placeholder=" " 
+                       value="<?php echo htmlspecialchars($searchSerial ?? ''); ?>">
+                <label for="search_input">Enter Stamp Serial Number</label>
             </div>
-            
-            <div class="amount-info">
-                <div class="amount-details">
-                    <div class="amount-row">
-                        <span class="amount-label">Total Payable Amount (Rs.):</span>
-                        <span class="amount-value" id="total-amount">0</span>
-                    </div>
-                    <div class="amount-row">
-                        <span class="amount-label">Issue Date:</span>
-                        <span class="amount-value" id="issue-date">-</span>
-                    </div>
-                </div>
-                
-                <div class="status-info">
-                    <div class="status-row">
-                        <span class="status-label">Stamp Status:</span>
-                        <span class="status-value" id="stamp-status">-</span>
-                    </div>
-                    <div class="status-row">
-                        <span class="status-label">Stamp Delisted On / Validity:</span>
-                        <span class="status-value" id="stamp-validity">-</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Stamps Table -->
-            <div class="table-container">
-                <table class="stamps-table" id="stamps-table">
-                    <thead>
-                        <tr>
-                            <th>Sr.#</th>
-                            <th>Stamp Serial Number</th>
-                            <th>Denomination</th>
-                            <th>Purpose</th>
-                            <th>Reason</th>
-                        </tr>
-                    </thead>
-                    <tbody id="stamps-table-body">
-                        <!-- Stamps will be populated here -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Applicant Information Section -->
-        <div class="result-section">
-            <div class="section-header">
-                <div class="section-icon">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h3 class="section-title">Applicant Information</h3>
-            </div>
-            
-            <div class="table-container">
-                <table class="applicant-table" id="applicant-table">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>CNIC</th>
-                            <th>Address</th>
-                        </tr>
-                    </thead>
-                    <tbody id="applicant-table-body">
-                        <!-- Applicant info will be populated here -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Print Button -->
-        <div class="print-section">
-            <button type="button" class="btn-print" onclick="printApplication()">
-                <i class="fas fa-print"></i>
-                <span>PRINT APPLICATION</span>
+            <button type="button" class="btn-search" onclick="searchStamp()">
+                <i class="fas fa-search"></i>
+                <span>SEARCH</span>
             </button>
+        </div>
+
+        <div id="search-message" class="search-message" style="display: none;">
+            <!-- Search result message will appear here -->
         </div>
     </div>
 </div>
+
 
 <script>
 // Auto-detect search type based on input format
@@ -192,13 +102,11 @@ function searchStamp() {
             showSearchMessage(data.message, 'success');
         } else {
             showSearchMessage(data.message, 'error');
-            hideResults();
         }
     })
     .catch(error => {
         console.error('Error:', error);
         showSearchMessage('An error occurred while searching', 'error');
-        hideResults();
     })
     .finally(() => {
         // Restore button state
@@ -212,57 +120,11 @@ function displayStampDetails(stampIssuance) {
     // Store stamp issuance ID for printing
     window.currentStampIssuanceId = stampIssuance.id;
     
-    // Show results section
-    document.getElementById('results-section').style.display = 'block';
-    
-    // Update total amount
-    document.getElementById('total-amount').textContent = stampIssuance.total_amount;
-    
-    // Update issue date
-    const issueDate = new Date(stampIssuance.created_at);
-    document.getElementById('issue-date').textContent = formatDate(issueDate);
-    
-    // Update status
-    document.getElementById('stamp-status').textContent = 'Stamp Issued';
-    
-    // Update validity (7 days from issue date)
-    const validityDate = new Date(issueDate);
-    validityDate.setDate(validityDate.getDate() + 7);
-    document.getElementById('stamp-validity').textContent = formatDate(validityDate);
-    
-    // Populate stamps table
-    const stampsTableBody = document.getElementById('stamps-table-body');
-    stampsTableBody.innerHTML = '';
-    
-    stampIssuance.stamps.forEach((stamp, index) => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-            <td>${index + 1}</td>
-            <td>${stamp.serialNumber}</td>
-            <td>${stamp.denomination}</td>
-            <td>${stamp.purpose}</td>
-            <td>${stamp.reason || 'No reason provided'}</td>
-        `;
-        stampsTableBody.appendChild(row);
-    });
-    
-    // Populate applicant table
-    const applicantTableBody = document.getElementById('applicant-table-body');
-    applicantTableBody.innerHTML = '';
-    
-    const row = document.createElement('tr');
-    row.innerHTML = `
-        <td>${stampIssuance.applicant_name}</td>
-        <td>${stampIssuance.applicant_cnic}</td>
-        <td>${stampIssuance.applicant_address}</td>
-    `;
-    applicantTableBody.appendChild(row);
+    // Show success message with basic info
+    const message = `Stamp found! Total Amount: Rs. ${stampIssuance.total_amount}, Issue Date: ${formatDate(new Date(stampIssuance.created_at))}`;
+    showSearchMessage(message, 'success');
 }
 
-// Hide results section
-function hideResults() {
-    document.getElementById('results-section').style.display = 'none';
-}
 
 // Show search message
 function showSearchMessage(message, type) {
@@ -308,10 +170,10 @@ function printApplication() {
 // Initialize page
 document.addEventListener('DOMContentLoaded', function() {
     // Focus on search input
-    document.getElementById('serial_number_search').focus();
+    document.getElementById('search_input').focus();
     
     // Handle Enter key in search input
-    document.getElementById('serial_number_search').addEventListener('keypress', function(e) {
+    document.getElementById('search_input').addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
             searchStamp();
         }
