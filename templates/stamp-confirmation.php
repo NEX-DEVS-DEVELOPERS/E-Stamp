@@ -6,72 +6,83 @@ $page_title = $page_title ?? 'Confirm Issue Stamps to Citizen';
 <div class="stamp-confirmation-page">
     <!-- Progress Indicator -->
     <div class="progress-indicator">
-        <div class="progress-step completed">
-            <div class="step-icon">
-                <i class="fas fa-check"></i>
-            </div>
-            <div class="step-label">Basic Information</div>
+        <div class="progress-step-container step1">
+            <img src="/images/stepTitle-basicInfo.png" alt="Basic Information" class="progress-step-label">
+            <img src="/images/steps-completed.png" alt="Step 1 Completed" class="progress-marker">
         </div>
-        <div class="progress-line"></div>
-        <div class="progress-step current">
-            <div class="step-icon">
-                <i class="fas fa-circle"></i>
-            </div>
-            <div class="step-label">Confirmation</div>
+        <img src="/images/steps-bgArrow.png" alt="Progress Arrow" class="progress-line">
+        <div class="progress-step-container step2">
+            <img src="/images/stepTitle-confirmation.png" alt="Confirmation" class="progress-step-label">
+            <img src="/images/steps-current.png" alt="Step 2 Current" class="progress-marker">
         </div>
     </div>
 
     <!-- Total Payable Amount Section -->
-    <div class="confirmation-section">
+    <div class="form-section">
         <div class="section-header">
-            <div class="section-icon">
-                <i class="fas fa-users"></i>
-            </div>
+            <i class="fa fa-users fa-panel-heading"></i>
             <h3 class="section-title">Total Payable Amount</h3>
         </div>
         
-        <div class="total-amount-display">
-            <p class="total-amount-text">Total Payable Amount (Rs.): <span id="total-amount">0</span></p>
-        </div>
-        
-        <div class="table-container">
-            <table class="confirmation-table" id="confirmation-table">
-                <thead>
-                    <tr>
-                        <th>Sr.#</th>
-                        <th>Serial Number</th>
-                        <th>Denomination</th>
-                        <th>Purpose</th>
-                        <th>Reason</th>
-                    </tr>
-                </thead>
-                <tbody id="confirmation-table-body">
-                    <!-- Data will be populated from the form -->
-                </tbody>
-            </table>
+        <div class="section-content">
+            <div class="total-amount-display">
+                <p class="total-amount-text">Total Payable Amount (Rs.): <span id="total-amount">0</span></p>
+            </div>
+            
+            <div class="table-card">
+             <div class="table-title">Selected Denomination</div>
+             
+             <div class="table-wrap">
+                 <table class="stamp-table" id="confirmation-table">
+                     <thead>
+                         <tr>
+                             <th class="col-sr">Sr.#</th>
+                             <th class="col-serial">Serial Number</th>
+                             <th class="col-denom">Denomination</th>
+                             <th class="col-purpose">Purpose</th>
+                             <th class="col-reason">Reason</th>
+                         </tr>
+                     </thead>
+                     <tbody id="confirmation-table-body">
+                         <!-- Data will be populated from the form -->
+                     </tbody>
+                 </table>
+             </div>
+         </div>
         </div>
     </div>
 
     <!-- Applicant Information Section -->
-    <div class="confirmation-section">
+    <div class="form-section">
         <div class="section-header">
-            <div class="section-icon">
-                <i class="fas fa-user"></i>
-            </div>
+            <i class="fa fa-user fa-panel-heading"></i>
             <h3 class="section-title">Applicant Information</h3>
         </div>
         
-        <div class="applicant-info-table">
-            <div class="info-row">
-                <div class="info-label">Name:</div>
-                <div class="info-value" id="applicant-name">-</div>
-            </div>
-            <div class="info-row">
-                <div class="info-label">CNIC:</div>
-                <div class="info-value" id="applicant-cnic">-</div>
-                <button class="eye-btn" id="view-cnic-btn">
-                    <i class="fas fa-eye"></i>
-                </button>
+        <div class="section-content">
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table class="stamp-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>CNIC</th>
+                                <th class="col-actions"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="applicant-name">-</td>
+                                <td id="applicant-cnic">-</td>
+                                <td class="col-actions">
+                                    <button class="icon-btn" id="view-cnic-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

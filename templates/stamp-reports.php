@@ -6,7 +6,7 @@ $page_title = $page_title ?? 'View Reports';
 <div class="reports-page">
     <!-- Page Title -->
     <div class="page-title">
-        <h1>Stamp Issuance Report</h1>
+        <h1>View Reports</h1>
     </div>
     
     <!-- Main Content Container -->
@@ -14,7 +14,7 @@ $page_title = $page_title ?? 'View Reports';
         <!-- Report Type Selection -->
         <div class="report-type-card">
             <div class="card-header">
-                <i class="fas fa-bars"></i>
+                <i class="fas fa-file-alt"></i>
                 <h3>View Reports</h3>
             </div>
             <div class="card-body">
@@ -34,9 +34,11 @@ $page_title = $page_title ?? 'View Reports';
         </div>
 
         <!-- Report Details -->
-        <div class="report-details-card">
+        <div class="report-details-section">
+            <h2 class="report-main-title">Stamp Issuance Report</h2>
+            <div class="report-details-card">
             <div class="card-header">
-                <i class="fas fa-bars"></i>
+                <i class="fas fa-file-alt"></i>
                 <h3>Stamp Issuance Report</h3>
             </div>
             <div class="card-body">
@@ -113,6 +115,7 @@ $page_title = $page_title ?? 'View Reports';
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 

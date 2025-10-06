@@ -561,8 +561,8 @@ function initializeStampForm() {
         <td>${purposeName}</td>
         <td>${reason}</td>
         <td>
-          <button class="delete-btn" onclick="deleteRow(this)">
-            <i class="fas fa-trash"></i>
+          <button class="icon-btn" onclick="deleteRow(this)">
+            🗑️
           </button>
         </td>
       `;

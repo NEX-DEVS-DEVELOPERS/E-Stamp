@@ -341,7 +341,7 @@ footer {
 
 .login-form {
   width: 100%;
-  padding: 30px;
+  padding: 50px 20px;
 }
 
 .form-group {
@@ -352,7 +352,6 @@ footer {
   display: block;
   font-weight: normal;
   color: #000;
-  margin-bottom: 12px;
   font-size: 14px;
   font-family: Arial, sans-serif;
 }
@@ -505,7 +504,7 @@ footer {
 
 .dashboard-card {
   background: #ffffff;
-  padding: 20px;
+  padding: 5px;
   display: flex;
   align-items: flex-start;
   gap: 20px;

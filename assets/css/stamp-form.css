@@ -16,11 +16,11 @@
 }
 
 .page-title {
+  font-family: "Crete Round", serif;
   font-size: 28px;
-  font-weight: bold;
+  font-weight: 300;
   color: #333;
   margin-bottom: 10px;
-  font-family: Arial, sans-serif;
 }
 
 .page-subtitle {
@@ -516,7 +516,7 @@
   }
 
   .radio-group {
-    flex-direction: column;
+    flex-direction: row;
     gap: 10px;
   }
 
@@ -1037,7 +1037,6 @@
 
 .section-title {
   text-align: center;
-  margin-bottom: 30px;
 }
 
 .section-title h2 {
@@ -1347,7 +1346,7 @@
 /* Radio Buttons */
 .radio-group {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 15px;
 }
 

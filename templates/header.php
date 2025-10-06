@@ -11,6 +11,9 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Crete+Round:ital@0;1&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    
     <!-- Custom CSS -->
     <link href="/assets/css/style.css" rel="stylesheet">
     <?php if (isset($page_title) && (strpos($page_title, 'Stamp') !== false || strpos($page_title, 'Reports') !== false)): ?>
@@ -29,17 +32,23 @@
     $isLoginPage = strpos($currentPage, '/login') !== false;
     ?>
     
-    <?php if (!$isLoginPage): ?>
+    <!-- Top Information Bar -->
+    <div class="top-info-bar">
+        <div class="top-info-content">
+            <div class="helpline-info">
+                <i class="fas fa-home me-2"></i>
+                <i class="fas fa-phone me-2"></i>
+                <span>HELPLINE: (042) 111-22-22-77 (Monday to Saturday 8:00 AM - 5:00 PM)</span>
+            </div>
+        </div>
+    </div>
+    
     <!-- Custom Green Header -->
     <header class="custom-green-header">
         <div class="header-content">
             <div class="header-left">
                 <div class="logo-section">
-                    <div class="logo-text">
-                        <span class="logo-main">e-Stamping</span>
-                        <div class="logo-subtitle">AUTOMATION OF STAMP PAPER</div>
-                        <div class="logo-description">A PROJECT OF BOARD OF REVENUE & PUNJAB LAND RECORDS AUTHORITY</div>
-                    </div>
+                    <img src="/images/Logo-eStamp.png" alt="e-Stamping Logo" class="logo-image">
                 </div>
             </div>
             
@@ -70,16 +79,15 @@
         </div>
     </header>
     
-    <?php if (!$isLoginPage): ?>
-    <!-- Breadcrumb Navigation -->
-    <nav class="breadcrumb-nav">
-        <div class="breadcrumb-container">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item">
+    <!-- Breadcrumb Bar -->
+    <div class="breadcrumb-bar">
+        <div class="breadcrumb-content">
+            <?php if (!$isLoginPage): ?>
+                <span class="breadcrumb-item">
                     <a href="/dashboard">
                         <i class="fas fa-home"></i> Home
                     </a>
-                </li>
+                </span>
                 <?php
                 // Generate breadcrumb based on current page
                 $currentPath = $_SERVER['REQUEST_URI'] ?? '';
@@ -93,23 +101,24 @@
                     $breadcrumbs[] = ['name' => 'View Reports', 'url' => '/stamp/reports'];
                 } elseif (strpos($currentPath, '/settings') !== false) {
                     $breadcrumbs[] = ['name' => 'Settings', 'url' => '/settings'];
+                } elseif (strpos($currentPath, '/profile') !== false) {
+                    $breadcrumbs[] = ['name' => 'Profile', 'url' => '/profile'];
                 } elseif (strpos($currentPath, '/dashboard') !== false || $currentPath === '/' || $currentPath === '') {
                     // Already on home, no additional breadcrumb needed
                 }
                 
                 foreach ($breadcrumbs as $breadcrumb) {
-                    echo '<li class="breadcrumb-item active">' . htmlspecialchars($breadcrumb['name']) . '</li>';
+                    echo '<span class="breadcrumb-separator"> > </span>';
+                    echo '<span class="breadcrumb-item active">' . htmlspecialchars($breadcrumb['name']) . '</span>';
                 }
                 ?>
-            </ol>
+            <?php endif; ?>
         </div>
-    </nav>
-    <?php endif; ?>
+    </div>
 
     <!-- Main Content -->
     <?php if ($isLoginPage): ?>
         <!-- Full page for login -->
     <?php else: ?>
         <main class="container mt-4 flex-grow-1">
-    <?php endif; ?>
     <?php endif; ?>

@@ -1,7 +1,8 @@
 <div class="login-container">
+    <h1 class="login-page-title">Log In</h1>
     <div class="login-card">
         <div class="login-header">
-            <h1 class="login-title">Log In</h1>
+            <h1 class="login-title">Only single user Log In allowed at a time.</h1>
         </div>
         
         <form method="POST" action="/login" class="login-form">

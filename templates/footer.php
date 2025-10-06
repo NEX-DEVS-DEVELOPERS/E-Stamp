@@ -8,22 +8,53 @@
         </div> <!-- Close login-container -->
     <?php else: ?>
         </main>
-        
-        <!-- Footer -->
-        <footer class="footer-sticky">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h5><i class="fas fa-stamp me-2"></i>E-Stamp Online</h5>
-                        <p class="mb-0">Digital Stamp Issuing System</p>
-                    </div>
-                    <div class="col-md-6 text-md-end">
-                        <p class="mb-0">&copy; <?php echo date('Y'); ?> E-Stamp Online. All rights reserved.</p>
-                    </div>
+    <?php endif; ?>
+    
+    <!-- Partners Section -->
+    <div class="footer-partners">
+        <div class="partners-content">
+            <span class="partners-text">Partners</span>
+            <div class="bank-logo">
+                <img src="/images/bankLogo-BOP.png" alt="BOP The Bank of Punjab" class="bop-logo">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="custom-footer">
+        <div class="footer-content">
+            <div class="footer-info-section">
+                <div class="footer-column">
+                    <h6>About Us</h6>
+                    <ul>
+                        <li><a href="#">e-Stamping</a></li>
+                        <li><a href="#">Board Of Revenue</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h6>Help</h6>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h6>Contact Us</h6>
+                    <ul>
+                        <li><a href="mailto:estamp-support@punjab-zameen.gov.pk">estamp-support@punjab-zameen.gov.pk</a></li>
+                    </ul>
                 </div>
             </div>
-        </footer>
-    <?php endif; ?>
+            
+            <div class="footer-branding">
+                <div class="footer-logos">
+                    <img src="/images/footer-logo.png" alt="Footer Logo" class="footer-logo">
+                </div>
+                <div class="footer-copyright">
+                    © Copyrights GOP 2019, All Rights Reserved
+                </div>
+            </div>
+        </div>
+    </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
